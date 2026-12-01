@@ -24,10 +24,10 @@
       <h1 data-i18n="heading">사진에 숨은 위치,<br>지우고 저장.</h1>
       <p class="lede" data-i18n="lede">찍은 곳과 기기 이름이 사진 파일 안에 남아 있어요. 브라우저에서 지우고, 남는 건 사진뿐인 채로 저장하세요.</p>
     </div>
-    <div class="stamp">
-      <span class="stamp-label" data-i18n="stampLabel">브라우저 안에서만</span>
-      <strong data-i18n="stampBig">숨은 정보 없음!</strong>
-      <small data-i18n="stampSub">사진은 서버로 가지 않아요</small>
+    <div class="stamp" id="stamp" data-state="idle" role="status" aria-live="polite" aria-atomic="true">
+      <span class="stamp-label">브라우저 안에서만</span>
+      <strong class="stamp-big">올리면 바로 확인</strong>
+      <small class="stamp-sub">사진은 서버로 가지 않아요</small>
     </div>
   </section>
 

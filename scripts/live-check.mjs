@@ -16,7 +16,8 @@ const exif = {
   datetimeOriginal: '2026:12:01 21:05:11',
   lens: 'iPhone 15 Pro back camera 6.765mm f/1.78',
   orientation: 1,
-  gps: { lat: [[37, 1], [28, 1], [5952, 100]], lon: [[127, 1], [2, 1], [740, 100]], latRef: 'N', lonRef: 'E', altitude: 42.5 },
+  // 청담동 좌표: 라이브 화면에 '위치 노출'과 '서울 강남구 청담동 부근'이 함께 뜨는지 본다.
+  gps: { lat: [[37, 1], [31, 1], [2352, 100]], lon: [[127, 1], [2, 1], [3156, 100]], latRef: 'N', lonRef: 'E', altitude: 42.5 },
 };
 
 const browser = await chromium.launch();
@@ -35,6 +36,10 @@ async function run(label, contextOptions, screenshot, { rotated = false } = {}) 
   await page.setInputFiles('#file', { name: photo.length ? 'live-photo.jpg' : 'x.jpg', mimeType: 'image/jpeg', buffer: photo });
   await page.waitForFunction(() => !document.querySelector('#save').disabled, null, { timeout: 30000 });
   const badge = await page.textContent('#badge-text');
+  const stamp = await page.evaluate(() => {
+    const box = document.querySelector('#stamp');
+    return { state: box.dataset.state, label: box.querySelector('.stamp-label').textContent, big: box.querySelector('.stamp-big').textContent, sub: box.querySelector('.stamp-sub').textContent };
+  });
   const rows = await page.$$eval('#findings-body tr', (nodes) => nodes.map((node) => node.innerText.replace(/\s+/g, ' ').trim()));
   const verify = await page.textContent('#verify');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
@@ -54,7 +59,7 @@ async function run(label, contextOptions, screenshot, { rotated = false } = {}) 
     await page.screenshot({ path: `${out}/${screenshot.replace('.png', '-modal.png')}`, fullPage: false });
   }
 
-  report.cases.push({ label, status: response?.status(), title, badge, rows, verify, noHorizontalOverflow: overflow, saved, pageErrors: errors, ms: Date.now() - started });
+  report.cases.push({ label, status: response?.status(), title, stamp, badge, rows, verify, noHorizontalOverflow: overflow, saved, pageErrors: errors, ms: Date.now() - started });
   await context.close();
   await page.close();
 }

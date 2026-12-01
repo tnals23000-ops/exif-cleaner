@@ -76,17 +76,42 @@ main { max-width: 1120px; margin: 0 auto; padding: clamp(18px, 3vw, 30px) clamp(
 h1 { font-size: clamp(30px, 5.6vw, 54px); line-height: 1.06; letter-spacing: -.045em; font-weight: 800; }
 .lede { margin-top: 14px; font-size: clamp(15px, 1.6vw, 17px); color: #2c3a31; max-width: 46ch; }
 .stamp {
-  flex: none; width: 206px; padding: 14px 16px;
+  flex: none; width: 236px; padding: 14px 16px;
   border: 1.5px solid var(--ink); border-radius: 12px;
-  display: grid; gap: 2px; transform: rotate(-2deg);
+  display: grid; gap: 3px; transform: rotate(-2deg);
   background: var(--panel);
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
-.stamp-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.stamp-label { font-size: 10px; letter-spacing: .06em; line-height: 1.3; color: var(--muted); }
 .stamp strong {
-  font-size: 22px; line-height: 1.15; letter-spacing: -.02em;
+  font-size: 23px; line-height: 1.15; letter-spacing: -.02em;
   word-break: keep-all;
 }
-.stamp small { font-size: 11px; color: var(--muted); }
+.stamp small { font-size: 11px; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+
+/* 사진 상태별 경고: 빨강(위치) → 호박(기기·시각) → 초록(없음) */
+.stamp[data-state="danger"] {
+  border-color: #b3261e; background: #fdeceb;
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, .12);
+}
+.stamp[data-state="danger"] .stamp-label { color: #8f1d16; font-weight: 700; }
+.stamp[data-state="danger"] .stamp-big { color: #b3261e; font-size: 25px; }
+.stamp[data-state="danger"] .stamp-sub { color: #7d2b23; font-weight: 600; }
+
+.stamp[data-state="caution"] {
+  border-color: #b26a00; background: #fff5e2;
+  box-shadow: 0 0 0 3px rgba(178, 106, 0, .1);
+}
+.stamp[data-state="caution"] .stamp-label { color: #8a5200; font-weight: 700; }
+.stamp[data-state="caution"] .stamp-big { color: #9a5b00; }
+.stamp[data-state="caution"] .stamp-sub { color: #6d4700; }
+
+.stamp[data-state="safe"] {
+  border-color: var(--accent); background: var(--ok-bg);
+}
+.stamp[data-state="safe"] .stamp-label { color: var(--accent-ink); }
+.stamp[data-state="safe"] .stamp-big { color: var(--accent-ink); }
+.stamp[data-state="safe"] .stamp-sub { color: var(--accent-ink); }
 
 /* ── 작업대 ───────────────────────────────────────── */
 .workspace {
@@ -249,6 +274,6 @@ footer a { color: var(--muted); }
   .workspace { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .stamp { width: 100%; transform: none; display: grid; gap: 3px; }
-  .stamp strong { font-size: 24px; }
+  .stamp strong, .stamp[data-state="danger"] .stamp-big { font-size: 26px; }
   .edition { display: none; }
 }

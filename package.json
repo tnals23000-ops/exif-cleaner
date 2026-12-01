@@ -1,13 +1,13 @@
 {
   "name": "s004-cleanshot",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "test": "node --test tests/core.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/geo.test.mjs",
     "test:browser": "playwright test",
-    "check": "node --check src/core.js && node --check src/app.js && node --check src/i18n.js"
+    "check": "node --check src/core.js && node --check src/geo.js && node --check src/geo-data.js && node --check src/app.js && node --check src/i18n.js"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2"
