@@ -11,6 +11,8 @@ test('첫 화면: 한국어 기본, 사진 전에는 저장 비활성', async ({
   await expect(page.locator('#badge')).toBeHidden();
   await expect(page.locator('#status')).toHaveText('아직 사진을 고르지 않았어요.');
   await expect(page.locator('#drop')).toBeVisible();
+  // 첫 화면 배지는 도구가 해 주는 일을 한 줄로 말한다.
+  await expect(page.locator('.stamp strong')).toHaveText('숨은 정보 없음!');
 });
 
 test('EXIF 있는 JPEG: 위치·기기를 보여주고 저장을 켠다', async ({ page }) => {
@@ -111,10 +113,12 @@ test('영어 토글: 정적 문구와 동적 라벨이 함께 바뀐다', async 
   expect(rows.join(' | ')).toContain('Camera Apple iPhone 15 Pro');
   await expect(page.locator('#verify')).toHaveText('Read again — 0 items left ✓');
   await expect(page.locator('#status')).toHaveText('Done. Save it with the button below.');
+  await expect(page.locator('.stamp strong')).toHaveText('No Hidden Data!');
 
   await page.click('#language');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
   await expect(page.locator('#badge-text')).toHaveText('위치 정보 포함됨');
+  await expect(page.locator('.stamp strong')).toHaveText('숨은 정보 없음!');
   await expect(page.locator('#save')).toHaveText('깨끗한 사진 저장 ↓');
 });
 

@@ -101,12 +101,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 448,
+                  "duration": 457,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:59:49.608Z",
+                  "startTime": "2026-12-01T14:20:27.640Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -135,12 +135,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 489,
+                  "duration": 368,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:59:50.375Z",
+                  "startTime": "2026-12-01T14:20:28.434Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -150,215 +150,11 @@
           ],
           "id": "27489474ad7ec2ac13b7-f7261c6fef81966a9aca",
           "file": "flow.spec.js",
-          "line": 16,
+          "line": 18,
           "column": 1
         },
         {
           "title": "저장한 JPEG은 EXIF·GPS가 0건이고 화소가 그대로다",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "desktop-chromium",
-              "projectName": "desktop-chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 402,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-01T13:59:50.883Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "27489474ad7ec2ac13b7-5d53d029a909653ec96a",
-          "file": "flow.spec.js",
-          "line": 36,
-          "column": 1
-        },
-        {
-          "title": "회전된 사진(orientation 6)은 바로 세워 저장한다",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "desktop-chromium",
-              "projectName": "desktop-chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 349,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-01T13:59:51.297Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "27489474ad7ec2ac13b7-a3dd7aec84318d9a47fa",
-          "file": "flow.spec.js",
-          "line": 54,
-          "column": 1
-        },
-        {
-          "title": "메타데이터 없는 JPEG: 0건 안내, 그래도 저장할 수 있고 바이트가 같다",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "desktop-chromium",
-              "projectName": "desktop-chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 338,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-01T13:59:51.658Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "27489474ad7ec2ac13b7-fbbf5182abe5fbad5d91",
-          "file": "flow.spec.js",
-          "line": 67,
-          "column": 1
-        },
-        {
-          "title": "PNG: 텍스트 블록을 읽고 지운다",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "desktop-chromium",
-              "projectName": "desktop-chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 344,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-01T13:59:52.009Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "27489474ad7ec2ac13b7-4c4dbceaa7d26fabfd8e",
-          "file": "flow.spec.js",
-          "line": 82,
-          "column": 1
-        },
-        {
-          "title": "영어 토글: 정적 문구와 동적 라벨이 함께 바뀐다",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "desktop-chromium",
-              "projectName": "desktop-chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 426,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-01T13:59:52.366Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "27489474ad7ec2ac13b7-ddb30fa298a86888731c",
-          "file": "flow.spec.js",
-          "line": 99,
-          "column": 1
-        },
-        {
-          "title": "사진이 아닌 파일과 HEIC는 이유를 알려준다",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "desktop-chromium",
-              "projectName": "desktop-chromium",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 320,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-01T13:59:52.805Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "27489474ad7ec2ac13b7-91d5e690f77972ab9625",
-          "file": "flow.spec.js",
-          "line": 121,
-          "column": 1
-        },
-        {
-          "title": "두 장을 끌어다 놓으면 첫 장만 쓰고 알린다",
           "ok": true,
           "tags": [],
           "tests": [
@@ -378,7 +174,211 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:59:53.139Z",
+                  "startTime": "2026-12-01T14:20:28.814Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27489474ad7ec2ac13b7-5d53d029a909653ec96a",
+          "file": "flow.spec.js",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "회전된 사진(orientation 6)은 바로 세워 저장한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 364,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:20:29.103Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27489474ad7ec2ac13b7-a3dd7aec84318d9a47fa",
+          "file": "flow.spec.js",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "메타데이터 없는 JPEG: 0건 안내, 그래도 저장할 수 있고 바이트가 같다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 288,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:20:29.481Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27489474ad7ec2ac13b7-fbbf5182abe5fbad5d91",
+          "file": "flow.spec.js",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "PNG: 텍스트 블록을 읽고 지운다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 304,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:20:29.781Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27489474ad7ec2ac13b7-4c4dbceaa7d26fabfd8e",
+          "file": "flow.spec.js",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "title": "영어 토글: 정적 문구와 동적 라벨이 함께 바뀐다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 419,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:20:30.096Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27489474ad7ec2ac13b7-ddb30fa298a86888731c",
+          "file": "flow.spec.js",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "사진이 아닌 파일과 HEIC는 이유를 알려준다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 314,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:20:30.529Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27489474ad7ec2ac13b7-91d5e690f77972ab9625",
+          "file": "flow.spec.js",
+          "line": 125,
+          "column": 1
+        },
+        {
+          "title": "두 장을 끌어다 놓으면 첫 장만 쓰고 알린다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 283,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:20:30.854Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -388,7 +388,7 @@
           ],
           "id": "27489474ad7ec2ac13b7-c8b4e3b8b1be0abf42a3",
           "file": "flow.spec.js",
-          "line": 134,
+          "line": 138,
           "column": 1
         },
         {
@@ -407,12 +407,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 318,
+                  "duration": 321,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:59:53.426Z",
+                  "startTime": "2026-12-01T14:20:31.147Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -422,7 +422,7 @@
           ],
           "id": "27489474ad7ec2ac13b7-02d275b2797bb25880cd",
           "file": "flow.spec.js",
-          "line": 156,
+          "line": 160,
           "column": 1
         },
         {
@@ -441,12 +441,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 301,
+                  "duration": 312,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:59:53.755Z",
+                  "startTime": "2026-12-01T14:20:31.477Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -456,7 +456,7 @@
           ],
           "id": "27489474ad7ec2ac13b7-04ad5acc9aca428df0c8",
           "file": "flow.spec.js",
-          "line": 170,
+          "line": 174,
           "column": 1
         },
         {
@@ -472,7 +472,7 @@
                   "description": "모바일 프로젝트에서만 확인한다",
                   "location": {
                     "file": "/workspace/work/exif-cleaner/tests/browser/flow.spec.js",
-                    "line": 182,
+                    "line": 186,
                     "column": 8
                   }
                 }
@@ -485,19 +485,19 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 54,
+                  "duration": 58,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:59:54.078Z",
+                  "startTime": "2026-12-01T14:20:31.800Z",
                   "annotations": [
                     {
                       "type": "skip",
                       "description": "모바일 프로젝트에서만 확인한다",
                       "location": {
                         "file": "/workspace/work/exif-cleaner/tests/browser/flow.spec.js",
-                        "line": 182,
+                        "line": 186,
                         "column": 8
                       }
                     }
@@ -510,7 +510,7 @@
           ],
           "id": "27489474ad7ec2ac13b7-34700e5a438ffb1e6077",
           "file": "flow.spec.js",
-          "line": 181,
+          "line": 185,
           "column": 1
         },
         {
@@ -534,7 +534,7 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:59:54.142Z",
+                  "startTime": "2026-12-01T14:20:31.870Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -544,7 +544,41 @@
           ],
           "id": "27489474ad7ec2ac13b7-b0fec00322fe57077308",
           "file": "flow.spec.js",
-          "line": 199,
+          "line": 203,
+          "column": 1
+        },
+        {
+          "title": "<img> 경로도 EXIF 회전을 적용한다 (createImageBitmap 옵션을 무시하는 브라우저용 대비)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop-chromium",
+              "projectName": "desktop-chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 212,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:20:32.171Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27489474ad7ec2ac13b7-9f5a664810a52ba4f7f6",
+          "file": "flow.spec.js",
+          "line": 213,
           "column": 1
         },
         {
@@ -563,12 +597,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 409,
+                  "duration": 436,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:59:59.446Z",
+                  "startTime": "2026-12-01T14:20:37.400Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -597,12 +631,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 365,
+                  "duration": 391,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T14:00:00.196Z",
+                  "startTime": "2026-12-01T14:20:38.143Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -612,7 +646,7 @@
           ],
           "id": "27489474ad7ec2ac13b7-723d327a226dc8fe2811",
           "file": "flow.spec.js",
-          "line": 16,
+          "line": 18,
           "column": 1
         },
         {
@@ -631,12 +665,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 346,
+                  "duration": 365,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T14:00:00.577Z",
+                  "startTime": "2026-12-01T14:20:38.549Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -646,7 +680,7 @@
           ],
           "id": "27489474ad7ec2ac13b7-4541570d2b2b2d892b74",
           "file": "flow.spec.js",
-          "line": 36,
+          "line": 38,
           "column": 1
         },
         {
@@ -665,12 +699,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 399,
+                  "duration": 306,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T14:00:00.934Z",
+                  "startTime": "2026-12-01T14:20:38.925Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -680,113 +714,11 @@
           ],
           "id": "27489474ad7ec2ac13b7-63ae235400fcbed4c5d5",
           "file": "flow.spec.js",
-          "line": 54,
+          "line": 56,
           "column": 1
         },
         {
           "title": "메타데이터 없는 JPEG: 0건 안내, 그래도 저장할 수 있고 바이트가 같다",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "mobile-390-chromium",
-              "projectName": "mobile-390-chromium",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 315,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-01T14:00:01.345Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "27489474ad7ec2ac13b7-7fc44b116e4ca9d131bc",
-          "file": "flow.spec.js",
-          "line": 67,
-          "column": 1
-        },
-        {
-          "title": "PNG: 텍스트 블록을 읽고 지운다",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "mobile-390-chromium",
-              "projectName": "mobile-390-chromium",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 370,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-01T14:00:01.673Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "27489474ad7ec2ac13b7-d1db34f776dbb217e2cc",
-          "file": "flow.spec.js",
-          "line": 82,
-          "column": 1
-        },
-        {
-          "title": "영어 토글: 정적 문구와 동적 라벨이 함께 바뀐다",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "mobile-390-chromium",
-              "projectName": "mobile-390-chromium",
-              "results": [
-                {
-                  "workerIndex": 1,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 452,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-01T14:00:02.056Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "27489474ad7ec2ac13b7-8e2eb4a7ddf435c1f01b",
-          "file": "flow.spec.js",
-          "line": 99,
-          "column": 1
-        },
-        {
-          "title": "사진이 아닌 파일과 HEIC는 이유를 알려준다",
           "ok": true,
           "tags": [],
           "tests": [
@@ -806,7 +738,109 @@
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T14:00:02.518Z",
+                  "startTime": "2026-12-01T14:20:39.244Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27489474ad7ec2ac13b7-7fc44b116e4ca9d131bc",
+          "file": "flow.spec.js",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "PNG: 텍스트 블록을 읽고 지운다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 328,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:20:39.540Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27489474ad7ec2ac13b7-d1db34f776dbb217e2cc",
+          "file": "flow.spec.js",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "title": "영어 토글: 정적 문구와 동적 라벨이 함께 바뀐다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 380,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:20:39.878Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27489474ad7ec2ac13b7-8e2eb4a7ddf435c1f01b",
+          "file": "flow.spec.js",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "사진이 아닌 파일과 HEIC는 이유를 알려준다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 324,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:20:40.267Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -816,7 +850,7 @@
           ],
           "id": "27489474ad7ec2ac13b7-6ac9d6efc6ed04839b48",
           "file": "flow.spec.js",
-          "line": 121,
+          "line": 125,
           "column": 1
         },
         {
@@ -835,12 +869,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 317,
+                  "duration": 300,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T14:00:02.814Z",
+                  "startTime": "2026-12-01T14:20:40.604Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -850,7 +884,7 @@
           ],
           "id": "27489474ad7ec2ac13b7-c1c68b4af51b1f9ce232",
           "file": "flow.spec.js",
-          "line": 134,
+          "line": 138,
           "column": 1
         },
         {
@@ -869,12 +903,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 353,
+                  "duration": 357,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T14:00:03.144Z",
+                  "startTime": "2026-12-01T14:20:40.915Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -884,7 +918,7 @@
           ],
           "id": "27489474ad7ec2ac13b7-0b819211bba44ae43583",
           "file": "flow.spec.js",
-          "line": 156,
+          "line": 160,
           "column": 1
         },
         {
@@ -903,12 +937,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 299,
+                  "duration": 318,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T14:00:03.507Z",
+                  "startTime": "2026-12-01T14:20:41.285Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -918,7 +952,7 @@
           ],
           "id": "27489474ad7ec2ac13b7-911df11096309a549f6f",
           "file": "flow.spec.js",
-          "line": 170,
+          "line": 174,
           "column": 1
         },
         {
@@ -937,12 +971,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 375,
+                  "duration": 383,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T14:00:03.817Z",
+                  "startTime": "2026-12-01T14:20:41.615Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -952,7 +986,7 @@
           ],
           "id": "27489474ad7ec2ac13b7-5e370084ed2db7f0172f",
           "file": "flow.spec.js",
-          "line": 181,
+          "line": 185,
           "column": 1
         },
         {
@@ -968,7 +1002,7 @@
                   "description": "데스크톱 프로젝트에서만 확인한다",
                   "location": {
                     "file": "/workspace/work/exif-cleaner/tests/browser/flow.spec.js",
-                    "line": 200,
+                    "line": 204,
                     "column": 8
                   }
                 }
@@ -981,19 +1015,19 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "skipped",
-                  "duration": 55,
+                  "duration": 57,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T14:00:04.203Z",
+                  "startTime": "2026-12-01T14:20:42.008Z",
                   "annotations": [
                     {
                       "type": "skip",
                       "description": "데스크톱 프로젝트에서만 확인한다",
                       "location": {
                         "file": "/workspace/work/exif-cleaner/tests/browser/flow.spec.js",
-                        "line": 200,
+                        "line": 204,
                         "column": 8
                       }
                     }
@@ -1006,7 +1040,41 @@
           ],
           "id": "27489474ad7ec2ac13b7-dbad2fa808a5fa9f4e17",
           "file": "flow.spec.js",
-          "line": 199,
+          "line": 203,
+          "column": 1
+        },
+        {
+          "title": "<img> 경로도 EXIF 회전을 적용한다 (createImageBitmap 옵션을 무시하는 브라우저용 대비)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mobile-390-chromium",
+              "projectName": "mobile-390-chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 205,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T14:20:42.076Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27489474ad7ec2ac13b7-bbce41e71c51de782e3f",
+          "file": "flow.spec.js",
+          "line": 213,
           "column": 1
         }
       ]
@@ -1033,12 +1101,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1336,
+                  "duration": 1267,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T13:59:54.450Z",
+                  "startTime": "2026-12-01T14:20:32.408Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1067,12 +1135,12 @@
                   "workerIndex": 1,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1427,
+                  "duration": 1410,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-01T14:00:04.285Z",
+                  "startTime": "2026-12-01T14:20:42.303Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -1090,9 +1158,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-01T13:59:46.797Z",
-    "duration": 21036.698,
-    "expected": 26,
+    "startTime": "2026-12-01T14:20:25.106Z",
+    "duration": 20454.659,
+    "expected": 28,
     "skipped": 2,
     "unexpected": 0,
     "flaky": 0
