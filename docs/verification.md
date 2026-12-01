@@ -87,3 +87,13 @@
 
 - 회전 사진(orientation 6) 라이브 확인: 표시 항목 6건(`회전 방향 6 · 90° 시계 방향` 포함), 재검증 0건, pageerror 0건 — [qa/live/desktop-1440-rotated.png](../qa/live/desktop-1440-rotated.png). 라이브 실행은 내려받기 바이트를 검사하지 않았고(데스크톱 케이스만 검사), 회전 결과의 가로·세로 교차는 로컬 브라우저 테스트로 확인했다.
 - **여전히 미확인**: 실기기 iPhone Safari·Android Chrome의 사진첩 저장과 회전 표시, HEIC 실사진, iOS 공유 시트 성공 경로. 이 확인은 Chromium 에뮬레이션이다.
+
+## 0.2.0 라이브 재확인 (2026-12-01 23:20 KST)
+
+회전 보강(0.2.0)을 병합한 뒤 같은 방법으로 라이브를 다시 확인했다.
+
+- 배포 기준: PR [#4](https://github.com/tnals23000-ops/exif-cleaner/pull/4) 병합 커밋 `620990b8723e416c1c3b66b078cb71b06af6a3c7`, Pages 빌드 `built`.
+- 배포본 md5가 `main`과 일치: `index.html`·`src/app.js`·`src/core.js`·`src/i18n.js`·`src/style.css`·`.nojekyll` 모두 동일.
+- 라이브 조작(`scripts/live-check.mjs`): 1440×900 · 390×844 모두 HTTP 200, `위치 정보 포함됨` → `다시 읽어 확인 — 남은 정보 0건 ✓`, pageerror 0, 가로 넘침 없음. 내려받은 `live-photo-clean.jpg` 1,272바이트 → 재파싱 항목 0건·GPS `null`·64×48 유지. 회전(orientation 6) 케이스도 0건, 모바일 저장 모달 표시.
+- 증거 화면은 위 `qa/live/` 파일을 이 실행으로 갱신했다.
+- 미확인은 그대로다: 실기기 iPhone Safari·Android Chrome, HEIC 실사진, iOS 공유 시트 성공 경로, 회전 옵션을 무시하는 브라우저의 실제 동작.
