@@ -64,3 +64,23 @@
 - **PNG 색 프로필**: ICC 프로필이 있는 PNG는 재저장 시 프로필이 빠져 색이 미세하게 달라질 수 있다. 측정하지 않았다.
 - **경쟁 도구 비교·국내 검색량·사용성 시험·검색 등록·색인·광고·수익**: 미착수.
 - **접근성 자동 검사**: axe 등 도구를 쓰지 않았다. 키보드 포커스·`aria-live`·표 머리글은 구현했으나 도구 검증은 없다.
+
+## 라이브 배포 확인 (2026-12-01 23:04 KST)
+
+- 공개 URL: https://tnals23000-ops.github.io/exif-cleaner/ — **HTTP/2 200**(`server: GitHub.com`, `last-modified: Tue, 01 Dec 2026 14:04:12 GMT`), 루트 `.nojekyll` 200.
+- GitHub Pages: Source `Deploy from a branch` · Branch `main` · Folder `/ (root)` · `.nojekyll` 포함 · Enforce HTTPS 켜짐(기본 도메인이라 필수). `noindex,nofollow` 광고 없는 프리뷰.
+- 배포 기준: PR [#2](https://github.com/tnals23000-ops/exif-cleaner/pull/2) 병합 커밋 `0fbf091b8887fa44438e077565cd03c4580e0cfe`.
+- 배포본 = `main` 해시 일치(md5 앞 8자): `index.html` `76ed68f3…`, `src/app.js` `eb73f72e…`, `src/core.js` `ca4f11c9…`, `src/i18n.js` `31be0c11…`, `src/style.css` `609a0e7f…`, `.nojekyll` `d41d8cd9…` 모두 로컬과 동일.
+- 라이브 조작(`scripts/live-check.mjs`, Playwright Chromium, EXIF·GPS를 넣은 JPEG를 실제로 업로드):
+
+| 확인 | 1440×900 | 390×844 터치 |
+|---|---|---|
+| 배지 | `위치 정보 포함됨` · 5건 | `위치 정보 포함됨` · 5건 |
+| 표시 항목 | 위치 `37.48320, 127.03539 · 42.5 m`, 촬영 기기 `Apple iPhone 15 Pro`, 렌즈, 촬영 일시, 소프트웨어 | 왼쪽과 같음 |
+| 재검증 | `다시 읽어 확인 — 남은 정보 0건 ✓` | 같음 |
+| 저장 | 내려받기 `live-photo-clean.jpg` 1,272바이트 → 재파싱 **항목 0건**, GPS `null`, 64×48 유지 | 길게 눌러 저장 모달 표시(공유 시트 미지원 브라우저) |
+| pageerror / 가로 넘침 | 0건 / 없음 | 0건 / 없음 |
+| 화면 | [qa/live/desktop-1440.png](../qa/live/desktop-1440.png) | [qa/live/mobile-390.png](../qa/live/mobile-390.png) · [모달](../qa/live/mobile-390-modal.png) |
+
+- 회전 사진(orientation 6) 라이브 확인: 표시 항목 6건(`회전 방향 6 · 90° 시계 방향` 포함), 재검증 0건, pageerror 0건 — [qa/live/desktop-1440-rotated.png](../qa/live/desktop-1440-rotated.png). 라이브 실행은 내려받기 바이트를 검사하지 않았고(데스크톱 케이스만 검사), 회전 결과의 가로·세로 교차는 로컬 브라우저 테스트로 확인했다.
+- **여전히 미확인**: 실기기 iPhone Safari·Android Chrome의 사진첩 저장과 회전 표시, HEIC 실사진, iOS 공유 시트 성공 경로. 이 확인은 Chromium 에뮬레이션이다.
