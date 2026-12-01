@@ -8,6 +8,7 @@ export const en = {
   heading: 'Where you stood,<br>gone from the file.',
   lede: 'Your photo carries the place and the device that made it. Strip that here, in your browser, and save a file that is just the picture.',
   stampLabel: 'LOCAL PROCESSING',
+  stampBig: 'No Hidden Data!',
   stampSub: 'Your photo never leaves this tab.',
   pickTitle: 'Choose a photo',
   choose: 'Choose a photo',
