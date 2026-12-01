@@ -11,14 +11,22 @@ test('첫 화면: 한국어 기본, 사진 전에는 저장 비활성', async ({
   await expect(page.locator('#badge')).toBeHidden();
   await expect(page.locator('#status')).toHaveText('아직 사진을 고르지 않았어요.');
   await expect(page.locator('#drop')).toBeVisible();
-  // 첫 화면 배지는 도구가 해 주는 일을 한 줄로 말한다.
-  await expect(page.locator('.stamp strong')).toHaveText('숨은 정보 없음!');
+  // 사진을 고르기 전에는 결과가 아니라 안내다(중립 상태).
+  await expect(page.locator('#stamp')).toHaveAttribute('data-state', 'idle');
+  await expect(page.locator('.stamp-label')).toHaveText('브라우저 안에서만');
+  await expect(page.locator('.stamp-big')).toHaveText('올리면 바로 확인');
+  await expect(page.locator('.stamp-sub')).toHaveText('사진은 서버로 가지 않아요');
 });
 
 test('EXIF 있는 JPEG: 위치·기기를 보여주고 저장을 켠다', async ({ page }) => {
   await page.goto('/');
   await upload(page, withExif(await canvasImage(page), FULL_EXIF), 'IMG_4821.jpg');
 
+  await expect(page.locator('#stamp')).toHaveAttribute('data-state', 'danger');
+  await expect(page.locator('.stamp-big')).toHaveText('위치 노출');
+  await expect(page.locator('.stamp-label')).toHaveText('지금 올리면 찍은 곳이 그대로 드러나요');
+  // GPS 좌표(37.4832, 127.0354)는 양재동 부근으로 바뀌어 위도·경도와 함께 뜬다.
+  await expect(page.locator('.stamp-sub')).toHaveText('서울 서초구 양재동 부근 · 37.4832, 127.0354');
   await expect(page.locator('#badge-text')).toHaveText('위치 정보 포함됨');
   await expect(page.locator('#badge-count')).toHaveText('5건 찾았어요');
   const rows = await rowsText(page);
@@ -35,6 +43,15 @@ test('EXIF 있는 JPEG: 위치·기기를 보여주고 저장을 켠다', async 
   await expect(page.locator('#file-name')).toHaveText('IMG_4821.jpg');
 });
 
+test('GPS 지역명: 청담동 좌표는 위치 노출과 함께 동네 이름을 보여 준다', async ({ page }) => {
+  await page.goto('/');
+  const gps = { lat: [[37, 1], [31, 1], [2352, 100]], lon: [[127, 1], [2, 1], [3156, 100]], latRef: 'N', lonRef: 'E', altitude: 42.5 };
+  await upload(page, withExif(await canvasImage(page), { ...FULL_EXIF, gps }), 'cheongdam.jpg');
+  await expect(page.locator('#stamp')).toHaveAttribute('data-state', 'danger');
+  await expect(page.locator('.stamp-big')).toHaveText('위치 노출');
+  await expect(page.locator('.stamp-sub')).toHaveText('서울 강남구 청담동 부근 · 37.5232, 127.0421');
+});
+
 test('저장한 JPEG은 EXIF·GPS가 0건이고 화소가 그대로다', async ({ page }) => {
   await page.goto('/');
   const original = withExif(await canvasImage(page, { width: 64, height: 48 }), FULL_EXIF);
@@ -43,6 +60,9 @@ test('저장한 JPEG은 EXIF·GPS가 0건이고 화소가 그대로다', async (
 
   const { name, bytes } = await saveDownload(page);
   expect(name).toBe('IMG_4821-clean.jpg');
+  // 저장을 마치면 경고가 초록 안내로 바뀐다.
+  await expect(page.locator('#stamp')).toHaveAttribute('data-state', 'safe');
+  await expect(page.locator('.stamp-big')).toHaveText('숨은 정보 없음!');
   const report = inspect(bytes);
   expect(report.format).toBe('jpeg');
   expect(report.findings).toEqual([]);
@@ -71,6 +91,9 @@ test('메타데이터 없는 JPEG: 0건 안내, 그래도 저장할 수 있고 �
   const clean = await canvasImage(page);
   await upload(page, clean, 'clean.jpg');
 
+  await expect(page.locator('#stamp')).toHaveAttribute('data-state', 'safe');
+  await expect(page.locator('.stamp-big')).toHaveText('숨은 정보 없음!');
+  await expect(page.locator('.stamp-sub')).toHaveText('안심하고 올려도 돼요 · 서버 전송 0');
   await expect(page.locator('#badge-text')).toHaveText('메타데이터 없음');
   await expect(page.locator('#badge-count')).toHaveText('지울 정보가 없어요');
   await expect(page.locator('#findings-wrap')).toBeHidden();
@@ -86,6 +109,10 @@ test('PNG: 텍스트 블록을 읽고 지운다', async ({ page }) => {
   const png = pngWithChunks(await canvasImage(page, { type: 'image/png', width: 32, height: 24 }), { text: 'Adobe Photoshop 25.0' });
   await upload(page, png, 'design.png', 'image/png');
 
+  await expect(page.locator('#stamp')).toHaveAttribute('data-state', 'caution');
+  await expect(page.locator('.stamp-big')).toHaveText('정보 노출');
+  await expect(page.locator('.stamp-label')).toHaveText('위치는 없지만 기기·시각이 남아 있어요');
+  await expect(page.locator('.stamp-sub')).toHaveText('정리된 버튼으로 한 번에 지울 수 있어요');
   await expect(page.locator('#badge-text')).toHaveText('위치 정보는 없어요');
   const rows = await rowsText(page);
   expect(rows.join(' | ')).toContain('텍스트 블록 Adobe Photoshop 25.0');
@@ -106,6 +133,9 @@ test('영어 토글: 정적 문구와 동적 라벨이 함께 바뀐다', async 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('h1')).toContainText('gone from the file');
   await expect(page.locator('#save')).toHaveText('Save clean photo ↓');
+  await expect(page.locator('.stamp-big')).toHaveText('GPS EXPOSED');
+  await expect(page.locator('.stamp-label')).toHaveText('Posting this reveals where you were');
+  await expect(page.locator('.stamp-sub')).toHaveText('near Yangjae-dong, Seocho-gu, Seoul · 37.4832, 127.0354');
   await expect(page.locator('#badge-text')).toHaveText('Location found');
   await expect(page.locator('#badge-count')).toHaveText('5 items found');
   const rows = await rowsText(page);
@@ -113,12 +143,12 @@ test('영어 토글: 정적 문구와 동적 라벨이 함께 바뀐다', async 
   expect(rows.join(' | ')).toContain('Camera Apple iPhone 15 Pro');
   await expect(page.locator('#verify')).toHaveText('Read again — 0 items left ✓');
   await expect(page.locator('#status')).toHaveText('Done. Save it with the button below.');
-  await expect(page.locator('.stamp strong')).toHaveText('No Hidden Data!');
 
   await page.click('#language');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
   await expect(page.locator('#badge-text')).toHaveText('위치 정보 포함됨');
-  await expect(page.locator('.stamp strong')).toHaveText('숨은 정보 없음!');
+  await expect(page.locator('.stamp-big')).toHaveText('위치 노출');
+  await expect(page.locator('.stamp-sub')).toHaveText('서울 서초구 양재동 부근 · 37.4832, 127.0354');
   await expect(page.locator('#save')).toHaveText('깨끗한 사진 저장 ↓');
 });
 
@@ -169,6 +199,8 @@ test('다른 사진 고르기: 처음 상태로 돌아간다', async ({ page }) 
   await expect(page.locator('#report-empty')).toBeVisible();
   await expect(page.locator('#error')).toBeHidden();
   await expect(page.locator('#status')).toHaveText('아직 사진을 고르지 않았어요.');
+  await expect(page.locator('#stamp')).toHaveAttribute('data-state', 'idle');
+  await expect(page.locator('.stamp-big')).toHaveText('올리면 바로 확인');
 });
 
 test('가로 넘침이 없다', async ({ page }) => {

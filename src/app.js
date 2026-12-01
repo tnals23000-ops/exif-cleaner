@@ -1,4 +1,5 @@
 import { MAX_BYTES, MAX_PIXELS, REENCODE_QUALITY, inspect, needsReencode, orientationIgnored, cleanName, formatBytes, detectFormat, stripJpeg } from './core.js';
+import { locationText } from './geo.js';
 import { en, messages } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -10,6 +11,7 @@ let language = 'ko';
 let busy = false;
 let photo = null;
 let result = null;
+let saved = false;
 let statusKey = 'statusEmpty';
 let errorKey = null;
 let noteKey = null;
@@ -41,6 +43,40 @@ function findingText(finding) {
     return (finding.value || message('present')) + altitude;
   }
   return finding.value || message('present');
+}
+
+// 상단 도장 박스는 사진 상태를 그대로 말한다: 고르기 전(중립) → 위치 노출(빨강)
+// → 정보 노출(호박) → 숨은 정보 없음(초록). GPS 좌표는 외부 요청 없이 브라우저 안
+// 좌표 표에서 지역명으로 바꿔 아래 줄에 붙인다.
+const STAMP_KEYS = {
+  idle: ['stampIdleLabel', 'stampIdleBig', 'stampIdleSub'],
+  danger: ['stampDangerLabel', 'stampDangerBig', null],
+  caution: ['stampCautionLabel', 'stampCautionBig', 'stampCautionSub'],
+  safe: ['stampSafeLabel', 'stampSafeBig', 'stampSafeSub'],
+};
+
+function stampState() {
+  if (!photo) return 'idle';
+  if (saved) return 'safe';
+  const findings = photo.report.findings;
+  if (findings.some((finding) => finding.kind === 'gps')) return 'danger';
+  return findings.length ? 'caution' : 'safe';
+}
+
+function renderStamp() {
+  const stamp = $('stamp');
+  const state = stampState();
+  const keys = STAMP_KEYS[state];
+  stamp.dataset.state = state;
+  stamp.querySelector('.stamp-label').textContent = message(keys[0]);
+  stamp.querySelector('.stamp-big').textContent = message(keys[1]);
+  const sub = stamp.querySelector('.stamp-sub');
+  if (state === 'danger') {
+    const gps = photo.report.gps;
+    sub.textContent = gps && gps.lat !== null && gps.lon !== null ? locationText(gps.lat, gps.lon, language) : message('stampDangerUnknown');
+  } else {
+    sub.textContent = message(keys[2]);
+  }
 }
 
 function renderBadge() {
@@ -112,6 +148,7 @@ function render() {
   if (noteKey) $('note').textContent = message(noteKey);
   $('status').textContent = message(statusKey);
   document.querySelector('.workspace').setAttribute('aria-busy', String(busy));
+  renderStamp();
   renderBadge();
   renderFindings();
   renderResult();
@@ -282,6 +319,7 @@ function resetPhoto() {
   if (result) revoke(result.url);
   photo = null;
   result = null;
+  saved = false;
   errorKey = null;
   noteKey = null;
   statusKey = 'statusEmpty';
@@ -319,6 +357,7 @@ function createFile(blob, name) {
 }
 
 function downloadFile(name) {
+  saved = true;
   const link = document.createElement('a');
   link.href = result.url;
   link.download = name;
@@ -382,6 +421,7 @@ function shareOrFallback(file, name) {
     shared.then(
       () => {
         if (!current()) return;
+        saved = true;
         state('statusShared');
       },
       (error) => {
@@ -443,8 +483,9 @@ $('save-modal-share').addEventListener('click', () => {
   // 모달 안의 탭은 새 사용자 제스처라 공유 시트를 다시 열 수 있다.
   try {
     const shared = navigator.share({ files: [file], title: 'cleanshot' });
-    if (shared && typeof shared.then === 'function') shared.then(() => { hideSaveModal(); state('statusShared'); }, () => {});
+    if (shared && typeof shared.then === 'function') shared.then(() => { saved = true; hideSaveModal(); state('statusShared'); }, () => {});
     else {
+      saved = true;
       hideSaveModal();
       state('statusShared');
     }
