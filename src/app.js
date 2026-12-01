@@ -1,4 +1,4 @@
-import { MAX_BYTES, MAX_PIXELS, REENCODE_QUALITY, inspect, needsReencode, cleanName, formatBytes, detectFormat, stripJpeg } from './core.js';
+import { MAX_BYTES, MAX_PIXELS, REENCODE_QUALITY, inspect, needsReencode, orientationIgnored, cleanName, formatBytes, detectFormat, stripJpeg } from './core.js';
 import { en, messages } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -137,32 +137,45 @@ function failure(code) {
 
 // createImageBitmap covers JPEG/PNG/WebP and applies EXIF orientation when asked.
 // Safari can decode HEIC in an <img> before createImageBitmap, so try that next.
-async function decode(file) {
+// Some engines accept the option and ignore it; a rotated photo then keeps its stored
+// width and height, so that case is detected and decoded again through <img>, where the
+// browser applies the rotation while drawing.
+async function decode(file, report) {
+  let first = null;
   try {
-    return await createImageBitmap(file, { imageOrientation: 'from-image' });
+    first = await createImageBitmap(file, { imageOrientation: 'from-image' });
   } catch (bitmapError) {
-    const src = URL.createObjectURL(file);
-    const img = new Image();
-    try {
-      img.src = src;
-      if (img.decode) await img.decode();
-      else await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; });
-      if (!img.naturalWidth || !img.naturalHeight) throw bitmapError;
-      const canvas = document.createElement('canvas');
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) throw bitmapError;
-      ctx.drawImage(img, 0, 0);
-      const bitmap = await createImageBitmap(canvas);
-      canvas.width = 1;
-      canvas.height = 1;
-      return bitmap;
-    } catch {
-      throw bitmapError;
-    } finally {
-      URL.revokeObjectURL(src);
-    }
+    return decodeThroughImage(file, bitmapError);
+  }
+  if (!orientationIgnored(first.width, first.height, report)) return first;
+  first.close();
+  return decodeThroughImage(file, new Error('orientation'));
+}
+
+// <img>에 적용된 회전을 그대로 캔버스에 옮긴다. 브라우저가 createImageBitmap의
+// imageOrientation을 무시할 때의 두 번째 길이다(HEIC를 여는 길이기도 하다).
+async function decodeThroughImage(file, bitmapError) {
+  const src = URL.createObjectURL(file);
+  const img = new Image();
+  try {
+    img.src = src;
+    if (img.decode) await img.decode();
+    else await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; });
+    if (!img.naturalWidth || !img.naturalHeight) throw bitmapError;
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw bitmapError;
+    ctx.drawImage(img, 0, 0);
+    const bitmap = await createImageBitmap(canvas);
+    canvas.width = 1;
+    canvas.height = 1;
+    return bitmap;
+  } catch {
+    throw bitmapError;
+  } finally {
+    URL.revokeObjectURL(src);
   }
 }
 
@@ -241,7 +254,7 @@ async function load(files) {
     if (format === 'unknown') throw new Error('errUnsupported');
     const report = inspect(bytes);
     try {
-      bitmap = await decode(file);
+      bitmap = await decode(file, report);
     } catch {
       throw new Error(format === 'heic' ? 'errHeic' : 'errCorrupt');
     }

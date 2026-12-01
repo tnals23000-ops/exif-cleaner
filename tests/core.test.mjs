@@ -10,6 +10,7 @@ import {
   formatBytes,
   findingCount,
   exifFromTiff,
+  orientationIgnored,
   MAX_BYTES,
   MAX_PIXELS,
 } from '../src/core.js';
@@ -224,4 +225,15 @@ test('formatBytes: B·KB·MB 경계', () => {
 test('한도 상수는 휴대폰 사진을 넉넉히 담는다', () => {
   assert.ok(MAX_BYTES >= 20 * 1000 * 1000);
   assert.ok(MAX_PIXELS >= 40 * 1000 * 1000);
+});
+
+test('orientationIgnored: 회전 5~8인데 저장 크기 그대로면 회전이 적용되지 않은 것', () => {
+  const rotated = { orientation: 6, width: 64, height: 48 };
+  assert.equal(orientationIgnored(64, 48, rotated), true); // 회전이 적용되지 않았다
+  assert.equal(orientationIgnored(48, 64, rotated), false); // 정상 적용
+  assert.equal(orientationIgnored(64, 48, { orientation: 1, width: 64, height: 48 }), false);
+  assert.equal(orientationIgnored(64, 48, { orientation: 3, width: 64, height: 48 }), false);
+  assert.equal(orientationIgnored(64, 64, { orientation: 6, width: 64, height: 64 }), false); // 정사각형은 판별 불가
+  assert.equal(orientationIgnored(64, 48, { orientation: 6, width: null, height: null }), false);
+  assert.equal(orientationIgnored(64, 48, null), false);
 });
