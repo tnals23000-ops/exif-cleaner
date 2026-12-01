@@ -98,3 +98,14 @@
 - 라이브 조작(`scripts/live-check.mjs`): 1440×900 · 390×844 모두 HTTP 200, `위치 정보 포함됨` → `다시 읽어 확인 — 남은 정보 0건 ✓`, pageerror 0, 가로 넘침 없음. 내려받은 `live-photo-clean.jpg` 1,272바이트 → 재파싱 항목 0건·GPS `null`·64×48 유지. 회전(orientation 6) 케이스도 0건, 모바일 저장 모달 표시.
 - 증거 화면은 위 `qa/live/` 파일을 이 실행으로 갱신했다.
 - 미확인은 그대로다: 실기기 iPhone Safari·Android Chrome, HEIC 실사진, iOS 공유 시트 성공 경로, 회전 옵션을 무시하는 브라우저의 실제 동작.
+
+## 0.2.1 라이브 재확인 (2026-12-01 23:22 KST)
+
+첫 화면 배지 문구(0.2.1)를 병합한 뒤 라이브를 다시 확인했다.
+
+- 배포 기준: PR [#7](https://github.com/tnals23000-ops/exif-cleaner/pull/7) 병합 커밋 `d297ed7d7a5c00d6fda5ca148883fb2973ea943c`, Pages 빌드 `built`, `last-modified: Tue, 01 Dec 2026 14:21:52 GMT`.
+- 배포본 md5가 `main`과 일치(md5 앞 8자): `index.html` `f7897f70…`, `src/app.js` `8aa8348b…`, `src/core.js` `5dd2a764…`, `src/i18n.js` `a9d27cd2…`, `src/style.css` `cf6fe921…`.
+- 배포된 HTML에서 배지 문구를 직접 확인했다: `data-i18n="stampBig">숨은 정보 없음!`, 그리고 `aria-hidden`이 남아 있지 않다.
+- 라이브 조작(`scripts/live-check.mjs`): 1440×900 · 390×844 모두 HTTP 200, `위치 정보 포함됨` → `다시 읽어 확인 — 남은 정보 0건 ✓`, pageerror 0, 가로 넘침 없음. 모바일은 저장 시 사진첩 저장 모달이 뜨고, 회전(orientation 6) 케이스도 0건. 증거 화면은 [qa/live/desktop-1440.png](../qa/live/desktop-1440.png) · [qa/live/mobile-390.png](../qa/live/mobile-390.png)를 이 실행으로 갱신했다(첫 화면 배지가 `숨은 정보 없음!`).
+- 화면 낭독기 낭독 순서는 `index.html` 구조로만 바꿨고 실제 스크린 리더로 확인하지 않았다.
+- 미확인은 0.2.0과 같다: 실기기 iPhone Safari·Android Chrome, HEIC 실사진, iOS 공유 시트 성공 경로.
