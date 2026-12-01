@@ -444,6 +444,17 @@ export function needsReencode(format, report) {
   return !!(report.orientation && report.orientation !== 1);
 }
 
+// 회전 값 5~8이면 화면에 보이는 가로·세로가 파일에 저장된 값과 뒤바뀐다.
+// 비트맵 크기가 저장 크기 그대로라면 브라우저가 회전을 적용하지 않은 것이다.
+export function orientationIgnored(bitmapWidth, bitmapHeight, report) {
+  const orientation = report && report.orientation;
+  const width = report && report.width;
+  const height = report && report.height;
+  if (!orientation || orientation < 5 || orientation > 8) return false;
+  if (!width || !height || width === height) return false;
+  return bitmapWidth === width && bitmapHeight === height;
+}
+
 export function extensionFor(format) {
   if (format === 'png') return 'png';
   if (format === 'webp') return 'webp';

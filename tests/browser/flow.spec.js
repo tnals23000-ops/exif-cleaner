@@ -205,3 +205,22 @@ test('데스크톱: 저장은 바로 내려받고 모달을 열지 않는다', a
   expect(inspect(bytes).findings).toEqual([]);
   await expect(page.locator('#save-modal')).toBeHidden();
 });
+
+test('<img> 경로도 EXIF 회전을 적용한다 (createImageBitmap 옵션을 무시하는 브라우저용 대비)', async ({ page }) => {
+  await page.goto('/');
+  const jpeg = withExif(await canvasImage(page, { width: 64, height: 48 }), { ...FULL_EXIF, orientation: 6 });
+  const size = await page.evaluate(async (bytes) => {
+    const blob = new Blob([new Uint8Array(bytes)], { type: 'image/jpeg' });
+    const src = URL.createObjectURL(blob);
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    canvas.getContext('2d').drawImage(img, 0, 0);
+    URL.revokeObjectURL(src);
+    return { width: canvas.width, height: canvas.height };
+  }, [...jpeg]);
+  expect(size).toEqual({ width: 48, height: 64 });
+});
