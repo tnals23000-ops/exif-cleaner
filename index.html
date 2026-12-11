@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="사진 파일에 남은 위치(GPS)·촬영 기기·촬영 시각을 브라우저에서 지우고 저장합니다. 사진은 서버로 전송되지 않습니다.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://adservice.google.com https://securepubads.g.doubleclick.net https://googleads.g.doubleclick.net https://www.google.com https://www.gstatic.com; style-src 'self'; img-src 'self' blob: data: https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://www.google.com https://*.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://adservice.google.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://www.google.com; frame-src https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://pagead2.googlesyndication.com https://*.adtrafficquality.google https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>cleanshot — 사진 위치·기기정보 지우고 저장</title>
 <link rel="stylesheet" href="./src/style.css">
 <script type="module" src="./src/app.js"></script>
@@ -106,7 +106,7 @@
       <h3 data-i18n="faqTitle">자주 묻는 질문</h3>
       <details open><summary data-i18n="faq1">무엇이 지워지나요?</summary><p data-i18n="faq1Body">위치(GPS), 촬영 기기와 렌즈, 촬영 일시, 소프트웨어, 회전 정보, EXIF 썸네일, XMP·IPTC·주석이 지워집니다. 사진 화소는 그대로 남습니다.</p></details>
       <details><summary data-i18n="faq2">화질은 떨어지나요?</summary><p data-i18n="faq2Body">JPEG는 메타데이터 구간만 잘라내므로 화질 손실이 없습니다. 사진이 회전돼 있거나 PNG·WebP일 때는 화면에 보이는 그대로 다시 저장합니다(PNG는 화소 그대로, JPEG·WebP는 95% 품질).</p></details>
-      <details><summary data-i18n="faq3">사진이 서버로 올라가나요?</summary><p data-i18n="faq3Body">아니요. 모든 처리는 이 브라우저 탭 안에서 끝나고, 외부 전송 경로를 막아 두었습니다. 회원가입도 없고, 새로 고치면 사진은 사라집니다.</p></details>
+      <details><summary data-i18n="faq3">사진이 서버로 올라가나요?</summary><p data-i18n="faq3Body">아니요. 사진 처리는 이 브라우저 탭 안에서 끝나고, 사진 파일은 어디로도 전송되지 않습니다. 페이지 방문 수만 Google Analytics 4로 집계하고, 무료 운영을 위한 호스팅 비용을 충당하려고 Google 광고를 게재할 수 있습니다. 광고가 사진을 읽는 일은 없고, 회원가입도 없으며 새로 고치면 사진은 사라집니다.</p></details>
       <details><summary data-i18n="faq4">지워도 남는 것은요?</summary><p data-i18n="faq4Body">파일 이름, 파일 크기, 그리고 메신저에 보낼 때 붙는 정보는 이 도구의 범위 밖입니다. 카카오톡·인스타그램에 올릴 때 위치 태그를 따로 붙이지 않았는지도 확인하세요.</p></details>
       <details><summary data-i18n="faq5">HEIC 사진도 되나요?</summary><p data-i18n="faq5Body">브라우저가 HEIC를 열 수 있을 때만 됩니다(아이폰 Safari 등). 열지 못하면 사진 앱에서 JPEG로 저장한 뒤 다시 시도해 주세요. HEIC는 JPEG로 바뀌어 저장됩니다.</p></details>
       <details><summary data-i18n="faq6">영상도 지울 수 있나요?</summary><p data-i18n="faq6Body">이 도구는 사진만 다룹니다. 영상 파일의 위치 정보는 지우지 않습니다.</p></details>
@@ -114,7 +114,7 @@
   </section>
 
   <footer>
-    <span data-i18n="footerPreview">Preview · 기능 검증용 미리보기 · No ads / 광고 없음</span>
+    <span data-i18n="footerPreview">Preview · 기능 검증용 미리보기</span>
     <span data-i18n="footerTool">cleanshot · S004 / 사진 EXIF 삭제 도구</span>
     <a href="https://github.com/tnals23000-ops/exif-cleaner/issues" target="_blank" rel="noopener noreferrer" data-i18n="footerContact">문제 알려주기 (사진은 첨부하지 마세요)</a>
   </footer>
