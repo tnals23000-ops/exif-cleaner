@@ -260,3 +260,17 @@ test('<img> 경로도 EXIF 회전을 적용한다 (createImageBitmap 옵션을 �
   }, [...jpeg]);
   expect(size).toEqual({ width: 48, height: 64 });
 });
+
+test('?lang=en으로 들어오면 영어로 열리고 주소·제목·설명·hreflang이 맞춰진다', async ({ page }) => {
+  await page.goto('/?lang=en');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page).toHaveTitle(/remove GPS/);
+  expect(await page.locator('meta[name="description"]').getAttribute('content')).toContain('never uploaded');
+  expect(new URL(page.url()).searchParams.get('lang')).toBe('en');
+  await page.click('#language');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
+  await expect(page).toHaveTitle(/위치·기기정보/);
+  expect(await page.locator('meta[name="description"]').getAttribute('content')).toContain('전송되지 않습니다');
+  expect(new URL(page.url()).searchParams.get('lang')).toBeNull();
+  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', 'https://handyfultools.com/exif-cleaner/?lang=en');
+});

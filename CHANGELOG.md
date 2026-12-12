@@ -1,5 +1,17 @@
 # 패치노트 · cleanshot (S004)
 
+## 0.4.0 — 2026-12-12
+
+영문 SEO·공유 미리보기: 영문 제목·설명, JSON-LD, hreflang, og:image, `?lang=en`.
+
+- 운영 `HUB-08`(저관여웹 SEO 보강) 중 S004 몫. 그동안 `/exif-cleaner/`는 한국어 제목·설명만 있어 영어권 검색 결과·공유 카드에 한국어 한 줄이 그대로 나왔다.
+- **정적 메타**: `<title>` = `cleanshot — remove GPS and EXIF data from a photo`, `<meta name="description">` = 영어 한 문장. 한국어 값은 `src/app.js`의 `seoTitle`/`seoDescription`으로 옮겨 언어 전환 때 그대로 돌아온다.
+- **공유 미리보기**: `og:type`/`site_name`/`title`/`description`/`url`/`image`(+width·height·alt)/`locale`, `twitter:card=summary_large_image`. 이미지는 허브 `https://handyfultools.com/assets/og-exif-cleaner.jpg`(1200×630).
+- **구조화 데이터**: `SoftwareApplication` JSON-LD(`applicationCategory: MultimediaApplication`, `offers` 0 USD, `inLanguage: [en, ko]`).
+- **hreflang**: `en` → `?lang=en`, `ko`/`x-default` → 기본 URL. 첫 언어를 주소의 `lang`에서 읽고, 언어를 바꾸면 `history.replaceState`로 주소의 `lang`도 맞춘다(다른 파라미터는 보존).
+- **테스트**: `tests/browser/flow.spec.js`에 `?lang=en` 진입·토글·제목/설명/hreflang·주소 파라미터 케이스 추가. 이 환경에는 node가 없어 `npm test`, `npm run test:browser`를 돌리지 못했고 구문 검사만 통과했다. 라이브 확인은 배포 뒤 채운다.
+- 동작 변경 없음: EXIF 삭제·경고 배지·지역명 계산·저장 코드는 손대지 않았다.
+
 ## 0.3.1 — 2026-12-11
 
 애드센스 준비: CSP에 광고 호스트를 허용하고, CSP를 넓히면 사실이 아니게 되는 문구를 바로잡았다.
