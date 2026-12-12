@@ -6,6 +6,14 @@ const $ = (id) => document.getElementById(id);
 const translatable = [...document.querySelectorAll('[data-i18n]')];
 // index.html ships Korean text; keep it as the Korean source so copy cannot drift.
 const korean = Object.fromEntries(translatable.map((el) => [el.dataset.i18n, el.innerHTML]));
+// Search embed copy: index.html carries the English title/description for crawlers and link
+// previews; Korean comes back as soon as the page picks a language.
+const seoTitle = { ko: 'cleanshot — 사진 위치·기기정보 지우고 저장', en: 'cleanshot — remove GPS and EXIF data from a photo' };
+const seoDescription = {
+  ko: '사진 파일에 남은 위치(GPS)·촬영 기기·촬영 시각을 브라우저에서 지우고 저장합니다. 사진은 서버로 전송되지 않습니다.',
+  en: 'Strip location, device, lens and time data from a photo and save a clean copy. Shows what was found before removing it, and the photo is never uploaded.',
+};
+const initialLanguage = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko';
 
 let language = 'ko';
 let busy = false;
@@ -504,7 +512,15 @@ function setLanguage(next) {
   $('language').textContent = next === 'ko' ? 'English' : '한국어';
   $('language').lang = next === 'ko' ? 'en' : 'ko';
   $('preview').alt = next === 'ko' ? '고른 사진 미리보기' : 'Selected photo preview';
-  document.title = next === 'ko' ? 'cleanshot — 사진 위치·기기정보 지우고 저장' : 'cleanshot — Strip location and device info from a photo';
+  document.title = seoTitle[next];
+  document.querySelector('meta[name="description"]')?.setAttribute('content', seoDescription[next]);
+  // Keep ?lang=en shareable: hreflang points at it, and a shared link opens the same language.
+  try {
+    const address = new URL(location.href);
+    if (next === 'en') address.searchParams.set('lang', 'en');
+    else address.searchParams.delete('lang');
+    history.replaceState(null, '', address.pathname + (address.search || '') + address.hash);
+  } catch { /* ignore */ }
   render();
 }
 
@@ -519,4 +535,4 @@ window.addEventListener('pagehide', () => {
   urls.clear();
 });
 
-setLanguage('ko');
+setLanguage(initialLanguage);
